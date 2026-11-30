@@ -7,8 +7,11 @@ Pick a project to find library equipment, check booking rules and plan a visit. 
 <!-- coolcode:guide -->
 Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures.
  BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage.
-Compare two library boards in the same province and survey year. The [2025 Burnaby and Vancouver circulation comparison](https://coolcode.ca/libraryworkbench/provincial-library-statistics/burnaby-vancouver-2025/) shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population.
+Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population.
 <!-- /coolcode:guide -->
+
+[2025 Burnaby and Vancouver circulation comparison](https://coolcode.ca/libraryworkbench/provincial-library-statistics/burnaby-vancouver-2025/)
+
 
 ## Makerspace projects
 
