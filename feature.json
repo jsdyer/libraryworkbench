@@ -1,0 +1,32 @@
+{
+  "repo": "libraryworkbench",
+  "parent": "Library Workbench",
+  "route": "provincial-library-statistics",
+  "title": "BC and Ontario public library usage statistics",
+  "description": "Find circulation, visits and program attendance by library system, indicator and survey year.",
+  "note": "BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage.",
+  "columns": [
+    "Library system",
+    "Province",
+    "Survey year",
+    "Survey indicator",
+    "Reported count",
+    "Measurement period"
+  ],
+  "facet": 1,
+  "example": "Vancouver",
+  "sources": [
+    [
+      "BC public library statistics",
+      "https://catalogue.data.gov.bc.ca/dataset/bc-public-libraries-statistics"
+    ],
+    [
+      "Ontario public library statistics",
+      "https://data.ontario.ca/dataset/ontario-public-library-statistics"
+    ]
+  ],
+  "inputs": [
+    "https://catalogue.data.gov.bc.ca/dataset/d03007d6-d6c7-44d7-b2f8-710ba9433617/resource/f4e06e52-6072-4123-b3cf-52d2f9782040/download/2002-2024-bc-public-libraries-open-data-csv-v24.0.csv",
+    "https://data.ontario.ca/dataset/363fff31-6a07-41eb-9922-e9b64192b08b/resource/c264e3ff-b076-48bb-affd-c3597a416ee3/download/opendata_2024_ontario_library_statistics.xlsx"
+  ]
+}
