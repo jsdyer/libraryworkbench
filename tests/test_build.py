@@ -22,6 +22,22 @@ class BuildTests(unittest.TestCase):
         tool.update(changes)
         (self.root / "tool.json").write_text(json.dumps(tool))
 
+    def test_circulation_case_is_linked_to_its_real_snapshot_and_controls(self):
+        from xml.etree.ElementTree import parse
+        from urllib.parse import urlsplit
+        build(self.root)
+        output = self.root / "dist"
+        url = "https://coolcode.ca/libraryworkbench/provincial-library-statistics/burnaby-vancouver-2025/"
+        urls = [e.text for e in parse(output/"sitemap.xml").findall(".//{*}loc")]
+        self.assertIn(url,urls)
+        for loc in urls:
+            body = (output/urlsplit(loc).path.removeprefix("/libraryworkbench/")/"index.html").read_text()
+            self.assertIn('rel="canonical" href="'+loc+'"',body)
+        case = (output/"provincial-library-statistics/burnaby-vancouver-2025/index.html").read_text()
+        self.assertIn("cmp-period=2025",case)
+        self.assertIn("Burnaby Public Library",case)
+        self.assertIn("Vancouver Public Library",case)
+
     def test_build_is_scoped_to_web_and_escapes_metadata(self):
         (self.root / "private.txt").write_text("must not publish")
         self.edit(title='<img src=x onerror="bad()">')
