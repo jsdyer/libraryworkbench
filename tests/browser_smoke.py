@@ -1,3 +1,4 @@
+import os
 """Exercise the built starter at a project subpath in Chromium."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -75,6 +76,12 @@ def main():
                 page.set_viewport_size({"width": 390, "height": 844})
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 page.screenshot(path=str(screenshots / "mobile.png"), full_page=True)
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/provincial-library-statistics/")
+                page.wait_for_function("document.getElementById('cmp-b').options.length > 1")
+                page.locator("#cmp-region").select_option("Ontario")
+                assert "Ontario" in page.locator("#cmp-caption").inner_text()
+                assert page.locator("#cmp-rows tr").count() >= 1
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")

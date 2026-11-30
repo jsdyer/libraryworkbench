@@ -4,14 +4,16 @@
   "route": "provincial-library-statistics",
   "title": "BC and Ontario public library usage statistics",
   "description": "Find circulation, visits and program attendance by library system, indicator and survey year.",
-  "note": "BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage.",
+  "note": "BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage. The peer comparison holds province and survey year fixed. BC uses estimated service population. Ontario adds the reported resident and contracting populations served. A missing denominator leaves the per-person measure blank.",
   "columns": [
     "Library system",
     "Province",
     "Survey year",
     "Survey indicator",
     "Reported count",
-    "Measurement period"
+    "Measurement period",
+    "Service population",
+    "Reported count per person served"
   ],
   "facet": 1,
   "example": "Vancouver",
