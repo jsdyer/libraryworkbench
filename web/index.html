@@ -2,12 +2,20 @@
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="{{DESCRIPTION}}"><title>Library 3D Printing and Tape Transfer Planner · CoolCode</title><link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script><script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 <link rel="canonical" href="https://coolcode.ca/libraryworkbench/">
-</head>
+<link rel="icon" href="./shelf.svg"><meta name="theme-color" content="#302042"></head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a><header><a href="https://coolcode.ca/">← CoolCode</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-<main id="main"><div class="mast"><div class="kicker">Halifax · Oakville · Richmond · Toronto · Vancouver</div><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p><div class="meta" id="metadata">Loading source details…</div></div><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
-<section><h2>What do you want to make?</h2>
+<main id="main"><div class="mast">
+<img src="./shelf.svg" width="128" height="128" alt="">
+<div><div class="kicker">Canadian public libraries</div><h1>{{TITLE}}</h1>
+<p class="intro">Find a library where you can copy a tape, print a 3D model, sew or record audio. Check equipment, costs and what to bring.</p></div></div>
+<nav class="shelf" aria-label="Workbench sections">
+<a href="#directory">Find equipment</a><a href="#print-planner">3D print costs</a><a href="#tape-planner">Tape transfers</a><a href="#lab-use">Library statistics</a>
+</nav><noscript>Enable JavaScript to use the filters and comparisons.</noscript><p id="error" role="alert"></p>
+<section id="directory"><div class="finder"><h2>Find equipment</h2>
+<p>Browse projects in Halifax, Oakville, Richmond, Toronto and Vancouver.</p>
 <div class="controls"><label>Project<select id="task"></select></label><label>Location<select id="city"></select></label></div>
-<div class="results" id="services" aria-live="polite"></div></section>
+<button id="reset-city" hidden>Show all locations</button></div>
+<div aria-live="polite"><p id="matches"></p><div class="results" id="services"></div></div></section>
 <section id="print-planner"><h2>Can the library print my design?</h2>
 <p>Enter the time and filament weight reported by your slicer. Compare time limits and filament fees at four libraries in Nova Scotia, Ontario and B.C.</p>
 <div class="controls"><label>Print time (minutes)<input id="print-minutes" type="number" min="1" step="1" value="90"></label><label>Filament (grams)<input id="print-grams" type="number" min="0.01" step="any" value="30"></label></div>
@@ -25,10 +33,12 @@
 <article class="card"><p class="minitag">Vancouver Central</p><h3 id="station-name"></h3><p id="station-detail"></p><a href="https://www.vpl.ca/branches/central/level-3/inspiration-lab">Equipment and booking ↗</a></article>
 <article class="card"><p class="minitag">Capture estimate</p><h3 id="capture-time"></h3><p id="capture-storage"></p><p id="capture-limit"></p><a href="https://www.vpl.ca/guides/inspiration-lab-digitization/video-digitization">VPL transfer and storage guide ↗</a></article></div>
 <p>Equipment reviewed 19 November 2026. Halifax Central lists a VHS digitization cart. Ask the Media Studio about your exact format and video standard. <a href="https://www.halifaxpubliclibraries.ca/library-spaces/book-a-space/media-studio/">Halifax equipment and bookings ↗</a></p></section>
-<section id="lab-use"><h2>Inside Vancouver’s Inspiration Labs</h2><p>Compare two years of activity at a lab. A session counts a use of the facility. Hours measure time used.</p>
+<section id="lab-use"><h2>Library statistics</h2>
+<div class="links"><a href="#vancouver">Vancouver labs</a><a href="#nova-scotia">Nova Scotia survey</a><a href="./provincial-library-statistics/">BC and Ontario comparisons →</a></div>
+<div class="meta" id="metadata">Loading source details…</div><h2 id="vancouver">Inside Vancouver’s Inspiration Labs</h2><p>Compare two years of activity at a lab. A session counts a use of the facility. Hours measure time used.</p>
 <div class="controls"><label>Lab<select id="lab"></select></label><label>Measure<select id="measure"></select></label></div>
 <div id="labtable" class="tablewrap" aria-live="polite"></div><p id="labnote"></p><a id="vplsrc">Read the published charts · printed page 11 ↗</a><p class="meta" id="vplstatus"></p></section>
-<section><h2>What did the libraries count?</h2><p>Choose a regional library system and fiscal year from Nova Scotia’s survey. The year runs April through March.</p>
+<section id="nova-scotia"><h2>Nova Scotia library activity</h2><p>Choose a regional library system and fiscal year from Nova Scotia’s survey. The year runs April through March.</p>
 <div class="controls"><label>Library system<select id="region"></select></label><label>Fiscal year<select id="year"></select></label></div>
 <div id="nstable" class="tablewrap" aria-live="polite"></div><div id="comparison" class="callout"></div>
 <div class="links"><a id="nssrc">Survey and definitions ↗</a><a id="hplsrc">Halifax annual report for 2024–25 ↗</a></div>

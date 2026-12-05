@@ -21,14 +21,21 @@ load(data => {
   const regions = [...new Set(data.survey.map(row => row.region))].sort();
   options('region', regions, 'Halifax Public Libraries');
   $('vplsrc').href = data.vplSource; $('hplsrc').href = data.hplSource; $('nssrc').href = data.nsSource;
+  $('reset-city').onclick = () => { $('city').value = 'All locations'; tasks(); $('city').focus(); };
   function tasks() {
     const results = servicesFor(data.services, $('task').value, $('city').value);
+    $('reset-city').hidden = $('city').value === 'All locations';
+    $('matches').textContent = $('task').value + ' · ' + results.length + (results.length === 1 ? ' listing' : ' listings');
     $('services').replaceChildren(...results.map(r => {
       const box = node('article', undefined, 'card');
       const links = node('div', undefined, 'links');
       if (r.guide !== r.booking) links.append(link('Equipment guide ↗', r.guide));
       links.append(link((r.action || 'Booking at the library') + ' ↗', r.booking));
       box.append(node('p',r.city,'minitag'),node('h3', r.facility || (r.city === 'Vancouver' ? 'Central Inspiration Lab' : 'Central Media Studio')),node('p',r.equipment),node('p',r.bring),links);
+      if (r.task === '3D print') links.prepend(link('Estimate time and costs ↓', '#print-planner'));
+      if (r.city === 'Vancouver' && ['Camcorder tape','VHS tape'].includes(r.task)) {
+        links.prepend(link('Plan a video transfer ↓', '#tape-planner'));
+      }
       return box;
     }));
     if (!results.length) $('services').append(node('p','This project has no verified equipment listing for your selection. Check all locations for other options.','callout'));

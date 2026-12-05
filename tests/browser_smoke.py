@@ -32,9 +32,22 @@ def main():
                 page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
                 page.wait_for_function("document.querySelector('#metadata').textContent.includes('retrieved')")
                 assert page.locator('#services article').count() == 2
+                assert page.locator('.mast img').evaluate('e => e.naturalWidth > 0')
+                page.locator('.shelf a[href="#tape-planner"]').focus()
+                page.keyboard.press('Enter')
+                assert page.url.endswith('#tape-planner')
+                page.locator('.shelf a[href="#directory"]').click()
+                page.set_viewport_size({"width": 320, "height": 780})
+                assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.set_viewport_size({"width": 1280, "height": 1000})
                 page.locator('#task').select_option('Camcorder tape')
                 page.locator('#city').select_option('Halifax')
                 assert 'no verified' in page.locator('#services').inner_text()
+                page.locator('#reset-city').click()
+                assert page.locator('#task').input_value() == 'Camcorder tape'
+                assert page.locator('#matches').inner_text() == 'Camcorder tape · 1 listing'
+                assert page.locator('#reset-city').is_hidden()
+                assert page.locator('#services a[href="#tape-planner"]').is_visible()
                 page.locator('#city').select_option('Vancouver')
                 assert 'MiniDV' in page.locator('#services').inner_text()
                 assert '$6.50' in page.locator('#richmond-price').inner_text()
