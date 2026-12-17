@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Toronto Public Library visits and borrowing by branch · Library Workbench</title>
+<meta name="description" content="Find your Toronto library branch, compare annual visits with physical checkouts and renewals, and see when renovations and service changes affected access.">
+<link rel="canonical" href="https://coolcode.ca/libraryworkbench/toronto-branches/">
+<link rel="icon" href="../shelf.svg">
+<link rel="stylesheet" href="./branches.css">
+<script type="module" src="./app.mjs"></script>
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body data-tool-id="libraryworkbench">
+<a class="skip" href="#main">Skip to results</a>
+<header><a href="https://coolcode.ca/">CoolCode</a> / <a href="../">Library Workbench</a></header>
+<main id="main">
+<div class="mast">
+  <img src="../shelf.svg" alt="" width="86" height="86">
+  <div><p>Toronto Public Library</p><h1>Visits and borrowing</h1><p>Did they move together at your branch?</p></div>
+</div>
+<p class="fine">No CoolCode account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></p>
+<p role="status" id="status">Opening the Toronto branch records…</p>
+<noscript>Enable JavaScript to choose a branch and compare years.</noscript>
+<div id="ready" hidden>
+  <div class="controls">
+    <label>Branch<select id="branch"></select></label>
+    <label>Year<select id="year"></select></label>
+  </div>
+  <div id="examples" class="links"></div>
+  <section id="summary" aria-live="polite">
+    <p id="period"></p>
+    <h2 id="finding"></h2>
+    <div id="stats"></div>
+    <div id="events"></div>
+    <p id="related" class="links"></p>
+  </section>
+  <div class="links"><a id="share">Link to this year</a><a id="download">Download branch history (CSV)</a></div>
+  <section>
+    <h2 id="history"></h2>
+    <p>Choose a year to compare it with the year before. Bars start at zero and use the same scale. Gaps mean the source has no count.</p>
+    <div id="series"></div>
+    <p class="fine">Selected changes to service are linked to Toronto Public Library reports. These notes cannot explain every increase or decrease.</p>
+  </section>
+  <details>
+    <summary>Digital borrowing across Toronto</summary>
+    <p>Electronic resources have their own citywide code, VIR. They are kept separate from branch activity.</p>
+    <div id="digital"></div>
+  </details>
+  <section id="audit">
+    <h2>What gets counted?</h2>
+    <p><strong>Visits</strong> count entries during scheduled hours, usually by sensor. One person can enter more than once.</p>
+    <p><strong>Borrowing</strong> counts physical checkouts and renewals. Online renewals go to the borrower’s home branch. A closed branch can still record transactions. The figures cannot tell us how many people borrowed an item during a visit.</p>
+    <p id="coverage"></p>
+    <details><summary>Check the sources and exclusions</summary>
+      <p>The records match exact branch code and year. The current directory supplies branch names. Previous codes stay separate. Bookmobiles, virtual and other special services are outside the physical branch comparison.</p>
+      <div id="outside"></div>
+      <p><a href="https://open.toronto.ca/dataset/library-visits/">Annual visits</a> · <a href="https://open.toronto.ca/dataset/library-circulation/">Annual circulation</a> · <a href="https://open.toronto.ca/dataset/library-branch-general-information/">Branch directory</a> · <a href="../data/toronto.json">Checked data</a></p>
+      <p>Only branch and year appear in the share link. Calculations run in the browser.</p>
+    </details>
+    <p>Contains Toronto Public Library information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
+  </section>
+  <nav class="links" aria-label="More library tools"><a href="../provincial-library-statistics/">Compare library systems in BC and Ontario</a><a href="https://coolcode.ca/bookgraveyard/borrow-waves/">Explore individual book checkouts in Seattle</a></nav>
+</div>
+</main>
+<footer><a href="../">Library Workbench</a> · <a href="/report/?tool=libraryworkbench">Report an issue</a></footer>
+</body></html>

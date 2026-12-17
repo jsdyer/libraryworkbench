@@ -1,0 +1,43 @@
+{
+  "start": "CL",
+  "examples": ["CL", "WY", "TRL", "JT"],
+  "city": {
+    "2020": ["COVID-19 restrictions limited browsing and in-person visits.", "https://tpl.ca/about-the-library/annual-report-2020/"],
+    "2021": ["Capacity limits and curbside pickup changed how people used libraries.", "https://tpl.ca/about-the-library/annual-report-2021/"],
+    "2022": ["44 branches closed temporarily early in the year.", "https://tpl.ca/about-the-library/annual-report-2022/"],
+    "2023": ["A cybersecurity incident disrupted borrowing late in October.", "https://tpl.ca/about-the-library/strat-annual/annual-report-2024/"],
+    "2024": ["Recovery from the 2023 incident and planned branch closures affected physical borrowing.", "https://tpl.ca/about-the-library/strat-annual/annual-report-2024/"]
+  },
+  "branches": [
+    ["WY",2018,2018,"Closed June 30 for renovations."],
+    ["WY",2019,2021,"Closed for renovations. Physical renewals can still count here."],
+    ["WY",2022,2022,"Reopened October 3."],
+    ["SI",2017,2017,"Closed November 17 for renovations."],
+    ["SI",2018,2018,"Closed for renovations."],
+    ["SI",2019,2019,"Reopened September 28."],
+    ["FV",2012,2012,"Branch closed October 6 for renovations."],
+    ["FV",2013,2013,"Theatre reopened, branch still closed."],
+    ["FV",2014,2014,"Reopened in January. Flooding disrupted service in February."],
+    ["FV",2017,2017,"Extra seating and computers during North York Central renovations."],
+    ["MD",2012,2012,"Renovation before the March 2013 reopening."],
+    ["MD",2013,2013,"Reopened March 11."],
+    ["CL",2016,2016,"Closed December 4. Temporary location opened December 12."],
+    ["CL",2017,2017,"Temporary location during renovations."],
+    ["CL",2018,2018,"First three floors reopened July 5."],
+    ["CL",2025,2025,"Teen Zone renovations began in March."],
+    ["ACD",2019,2019,"Closed September 28 for renovations."],
+    ["ACD",2020,2021,"Main building under renovation."],
+    ["ACD",2022,2022,"Reopened July 25."],
+    ["FO",2014,2014,"Opened May 29."],
+    ["SC",2015,2015,"Opened May 20."],
+    ["DGH",2024,2024,"Jane/Dundas renamed Daniel G. Hill."],
+    ["JT",2025,2025,"Perth/Dupont closed in June. New location opened in July."],
+    ["MP",2020,2021,"Mount Pleasant closed in March 2020 and remained closed in 2021.","https://tpl.ca/wp-content/uploads/sites/164/2025/05/18-mount-pleasant-branch-award-of-tender.pdf#page=3"],
+    ["MP",2022,2022,"No entry figure. The renovated branch reopened in 2023.","https://tpl.ca/about-the-library/strat-annual/annual-report-2023/"],
+    ["MP",2023,2023,"Reopened in summer.","https://tpl.ca/about-the-library/strat-annual/annual-report-2023/"],
+    ["AH",2023,2023,"Reopened in summer.","https://tpl.ca/about-the-library/strat-annual/annual-report-2023/"],
+    ["EN",2023,2023,"Bayview relocated and reopened under a new name.","https://tpl.ca/news/city-librarians-report-for-september-2023/"],
+    ["YW",2020,2022,"Main building under renovation.","https://tpl.ca/about-the-library/strat-annual/annual-report-2023/"],
+    ["YW",2023,2023,"Reopened July 17 after renovation.","https://tpl.ca/news/city-librarians-report-for-september-2023/"]
+  ]
+}

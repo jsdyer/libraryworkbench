@@ -60,3 +60,6 @@ tbody tr:nth-child(even) { background:#f6f0fa }
  .shelf a { padding:.65rem .25rem; font-size:.92rem }
  section { padding-block:1.3rem }
 }
+
+.branch-card{margin:1rem 0 .25rem;padding:.75rem 1rem;background:white;border-left:.4rem solid #179d89}
+.branch-card a{font-weight:750;margin-right:.5rem}

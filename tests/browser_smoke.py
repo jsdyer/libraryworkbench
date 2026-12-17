@@ -25,7 +25,7 @@ def main():
         threading.Thread(target=server.serve_forever, daemon=True).start()
         try:
             with sync_playwright() as p:
-                browser = p.chromium.launch(executable_path=__import__("os").environ.get("CHROMIUM_PATH"))
+                browser = p.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH") or os.getenv("CHROME_BIN"))
                 page = browser.new_page(viewport={"width": 1280, "height": 1000})
                 errors = []
                 page.on("pageerror", lambda error: errors.append(str(error)))
@@ -95,6 +95,48 @@ def main():
                 assert "Ontario" in page.locator("#cmp-caption").inner_text()
                 assert page.locator("#cmp-rows tr").count() >= 1
                 assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth")
+                page.set_viewport_size({"width":1280,"height":960})
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/")
+                page.locator('.branch-card a').click()
+                page.wait_for_selector('#ready',timeout=6000)
+                page.select_option('#branch','CL')
+                page.select_option('#year','2025')
+                assert 'Visits fell while borrowing rose.' in page.locator('#finding').inner_text()
+                assert '1,128,794' in page.locator('#stats').inner_text()
+                assert '667,667' in page.locator('#stats').inner_text()
+                assert '17,888,424' not in page.locator('#stats').inner_text()
+                assert '17,888,424' in page.locator('#digital').text_content()
+                page.screenshot(path=screenshots/'toronto-desktop.png')
+                page.get_by_role('link',name='Plan a Toronto 3D print').click()
+                page.wait_for_function("document.querySelector('#city').value==='Toronto'")
+                assert page.locator('#task').input_value()=='3D print'
+                page.goto(f"http://127.0.0.1:{server.server_port}/example-tool/toronto-branches/?branch=WY&year=2019")
+                page.wait_for_selector('#ready',timeout=6000)
+                assert 'Unreported' in page.locator('#stats').inner_text()
+                assert '14,190' in page.locator('#stats').inner_text()
+                assert 'Closed for renovations' in page.locator('#events').inner_text()
+                for width in (810,620,390,320):
+                    page.set_viewport_size({'width':width,'height':900})
+                    assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"),width
+                page.screenshot(path=screenshots/'toronto-mobile.png')
+                page.locator('button[data-year="2022"]').click()
+                assert 'Reopened October 3' in page.locator('#events').inner_text()
+                page.reload()
+                page.wait_for_selector('#ready')
+                assert page.locator('#year').input_value()=='2022'
+                page.select_option('#branch','HP')
+                page.select_option('#year','2024')
+                assert '151483.5271' in page.locator('#events').inner_text()
+                with page.expect_download() as saved:
+                    page.click('#download')
+                assert '151483.5271' in saved.value.path().read_text()
+                page.select_option('#branch','JT')
+                assert page.locator('#year').input_value()=='2025'
+                assert 'No previous year' in page.locator('#finding').inner_text()
+                page.locator('#related a[href="?branch=PE"]').click()
+                page.wait_for_selector('#ready')
+                assert page.locator('#branch').input_value()=='PE'
+                assert page.locator('#year').input_value()=='2024'
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")

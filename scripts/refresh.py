@@ -127,4 +127,6 @@ def update(edition):
     edition["coverage"] = f"NS {years[0]} to {years[-1]} · Vancouver 2023–24"
 
 if __name__ == "__main__":
+    from toronto import collect
+    collect(retrieve)
     refresh()

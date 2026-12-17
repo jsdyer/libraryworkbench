@@ -1,7 +1,7 @@
 {
   "id": "libraryworkbench",
   "title": "Library Workbench",
-  "description": "Compare library 3D printing times and costs in Halifax, Oakville, Richmond and Toronto, or plan a tape transfer in Vancouver.",
+  "description": "Explore visits and borrowing at Toronto library branches, compare 3D printing costs across Canada or plan a Vancouver tape transfer.",
   "category": "places",
   "tags": [
     "libraries",
@@ -13,7 +13,11 @@
     "3D printing",
     "Oakville",
     "Toronto",
-    "Ontario"
+    "Ontario",
+    "Toronto Public Library",
+    "borrowing",
+    "visits",
+    "circulation"
   ],
   "icon": "library-big",
   "url": "/libraryworkbench/",
@@ -22,7 +26,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Library equipment guides, Vancouver usage reports and the Nova Scotia library survey supply the project planners and comparisons.",
+    "detail": "Library equipment guides, Vancouver usage reports and the Nova Scotia library survey supply the project planners and comparisons. Toronto Public Library reports annual branch entries and transactions including renewals.",
     "cadence": "Monthly",
     "probes": [
       {
@@ -36,6 +40,19 @@
             "count"
           ],
           "unit": "library-region years"
+        }
+      },
+      {
+        "label": "Toronto branch records checked",
+        "url": "https://coolcode.ca/libraryworkbench/data/toronto.json",
+        "path": [
+          "retrieved"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "Toronto branch-years"
         }
       }
     ]

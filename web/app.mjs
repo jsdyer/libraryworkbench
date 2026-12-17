@@ -16,6 +16,11 @@ load(data => {
   }
   options('task', [...new Set(data.services.map(row => row.task))], 'VHS tape');
   options('city', ['All locations', ...new Set(data.services.map(row => row.city).sort())]);
+  const params = new URLSearchParams(location.search);
+  if (params.get('project') === 'print' && params.get('city') === 'Toronto') {
+    $('task').value = '3D print';
+    $('city').value = 'Toronto';
+  }
   options('lab', ['Central','Bud Osborn']);
   options('measure', ['Hours of use','Sessions','Minutes per session']);
   const regions = [...new Set(data.survey.map(row => row.region))].sort();
