@@ -38,6 +38,66 @@ class BuildTests(unittest.TestCase):
         self.assertIn("Burnaby Public Library",case)
         self.assertIn("Vancouver Public Library",case)
 
+    def test_toronto_branch_histories_are_linked_and_share_the_explorer_data(self):
+        from xml.etree.ElementTree import parse
+        build(self.root)
+        output = self.root / "dist"
+        base = output / "toronto-branches"
+        directory = (base / "index.html").read_text()
+        data = json.loads((output / "data/toronto.json").read_text())
+        urls = [e.text for e in parse(output / "sitemap.xml").findall(".//{*}loc")]
+        branches = {"CL": "north-york-central", "SC": "scarborough-civic-centre",
+                    "PK": "parkdale", "AB": "albion"}
+        self.assertEqual(len(urls), 8)
+        for code, slug in branches.items():
+            with self.subTest(code=code):
+                url = "https://coolcode.ca/libraryworkbench/toronto-branches/" + slug + "/"
+                self.assertEqual(urls.count(url), 1)
+                self.assertIn(f'href="./{slug}/"', directory)
+                page = (base / slug / "index.html").read_text()
+                self.assertIn(f'rel="canonical" href="{url}"', page)
+                self.assertIn(data["retrieved"], page)
+                self.assertIn(f"https://tpl.ca/locations/{code}/", page)
+                self.assertEqual(page.count("/assets/tool-metrics.js"), 1)
+                self.assertEqual(page.count("<h1>"), 1)
+                self.assertNotIn("17,888,424", page)
+                rows = data["branches"][code]["rows"]
+                self.assertEqual(page.count('<th scope="row">'), len(rows))
+                for year, visits, loans in rows:
+                    self.assertIn(f'../?branch={code}&amp;year={year}', page)
+                    for count in (visits, loans):
+                        if count is not None:
+                            self.assertIn(f'<td>{count:,}<span', page)
+        parkdale = (base / "parkdale/index.html").read_text()
+        self.assertIn("17-parkdale-branch-closure-for-minor-renovation.pdf", parkdale)
+        self.assertIn("From 2018 to ", parkdale)
+        self.assertIn("From 2019 to ", parkdale)
+        self.assertIn("From 2016 to 2018", (base / "albion/index.html").read_text())
+
+    def test_toronto_trends_skip_missing_years_and_keep_zeroes(self):
+        from branch_reports import change, timeline
+        rows = {2015: (0, 1), 2016: (2, 3), 2017: (2, 5), 2018: (None, 3),
+                2019: (3, 4), 2021: (4, 5), 2022: (5, 2)}
+        html, together, pairs = timeline(rows, "SC")
+        self.assertEqual((together, pairs), (1, 3))
+        self.assertIn("Unreported", html)
+        self.assertIn("Visits steady", html)
+        self.assertIn("Visits rose, borrowing fell", html)
+        self.assertIn("from zero", change(0, 2))
+
+    def test_incomplete_toronto_history_cannot_replace_a_good_build(self):
+        build(self.root)
+        source = self.root / "web/data/toronto.json"
+        data = json.loads(source.read_text())
+        row = data["branches"]["AB"]["rows"][-1]
+        data["totals"]["visits"][0] -= 1
+        data["totals"]["visits"][1] -= row[1]
+        row[1] = None
+        source.write_text(json.dumps(data))
+        with self.assertRaisesRegex(ValueError, "missing comparison counts for AB"):
+            build(self.root)
+        self.assertTrue((self.root / "dist/toronto-branches/albion/index.html").exists())
+
     def test_build_is_scoped_to_web_and_escapes_metadata(self):
         (self.root / "private.txt").write_text("must not publish")
         self.edit(title='<img src=x onerror="bad()">')

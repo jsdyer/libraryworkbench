@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>$title visits and borrowing, $period · Toronto</title>
+<meta name="description" content="$title recorded $visits visits and $loans physical checkouts and renewals in $year. $summary">
+<link rel="canonical" href="$canonical">
+<link rel="icon" href="../../shelf.svg">
+<link rel="stylesheet" href="../branches.css">
+<link rel="stylesheet" href="../reports.css">
+<script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to branch results</a>
+<header><a href="https://coolcode.ca/">CoolCode</a> / <a href="../../">Library Workbench</a> / <a href="../">Toronto branches</a></header>
+<main id="main">
+<div class="mast">
+  <img src="../../shelf.svg" width="86" height="86" alt="">
+  <div><p>Toronto Public Library · $period</p><h1>$title</h1><p>Visits and borrowing</p></div>
+  <span class="tag" aria-label="Branch code $code">$code</span>
+</div>
+<section class="lead">
+  <h2>$summary</h2>
+  <div id="stats">$stats</div>
+  <a class="compare" href="../?branch=$code&amp;year=$year">Explore $name by year or download its history</a>
+</section>
+<section class="focus">
+  <div>
+    <h2>$heading</h2>
+    <p>$intro</p>
+    <p>$event <strong>$benchmark</strong></p>
+  </div>
+  <aside><h3>Branch history</h3><ul>$notes</ul></aside>
+</section>
+<section>
+  <h2>Did visits and borrowing move together?</h2>
+  <p>The two counts rose together or fell together in <strong>$together of $pairs</strong> year-to-year comparisons. Each comparison needs both counts for two consecutive years.</p>
+  <table>
+    <caption>Select a year to open its comparison in Library Workbench. All bars start at zero and share one scale.</caption>
+    <thead><tr><th scope="col">Year</th><th scope="col">Visits</th><th scope="col">Borrowing</th><th scope="col">Change from prior year</th></tr></thead>
+    <tbody>$body</tbody>
+  </table>
+  <p class="fine"><strong>Service interruptions across Toronto.</strong> <a href="$restrictions">Pandemic restrictions</a> limited in-person access in 2020. A <a href="$incident">cybersecurity incident in late 2023 and the recovery in 2024</a> affected borrowing. Annual totals alone cannot isolate the effects of these events or local changes.</p>
+</section>
+<section class="sources">
+  <h2>What do these numbers count?</h2>
+  <p>Visits count entries during scheduled hours, usually by sensor. A person can enter more than once. Physical borrowing includes checkouts and renewals. An online renewal counts at the borrower’s home branch, even when the building is closed. Dividing the totals cannot tell you how many items each visitor borrowed.</p>
+  <p>The two source files are matched by year and branch code <strong>$code</strong>. Citywide electronic borrowing is recorded separately. <a href="https://tpl.ca/locations/$code/">Check $name hours and location</a>.</p>
+  <p class="fine">Data retrieved <time datetime="$checked">$checked</time> · <a href="../../data/toronto.json">Toronto snapshot (JSON)</a> · <a href="https://open.toronto.ca/dataset/library-visits/">Visit counts</a> · <a href="https://open.toronto.ca/dataset/library-circulation/">Circulation counts</a> · <a href="https://open.toronto.ca/dataset/library-branch-general-information/">Branch directory</a></p>
+  <p class="fine">Contains Toronto Public Library information licensed under the <a href="https://open.toronto.ca/open-data-licence/">Open Government Licence – Toronto</a>.</p>
+</section>
+<nav aria-label="Other Toronto histories"><h2>Other branch histories</h2><div class="links">$other</div></nav>
+</main>
+<footer><a href="../../">Library Workbench</a> · <a href="/report/?tool=libraryworkbench">Report an issue</a></footer>
+</body>
+</html>

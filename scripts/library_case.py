@@ -4,6 +4,8 @@ import json
 from urllib.parse import urlencode
 from xml.etree import ElementTree as ET
 
+from branch_reports import render as render_branch_reports
+
 ROOT_URL='https://coolcode.ca/libraryworkbench/'
 ROUTE='provincial-library-statistics/burnaby-vancouver-2025/'
 TITLE='Burnaby and Vancouver public library circulation in 2025'
@@ -36,7 +38,8 @@ def render(stage):
     dest=stage/ROUTE
     dest.mkdir(parents=True,exist_ok=True)
     (dest/'index.html').write_text(html,encoding='utf-8')
+    reports=render_branch_reports(stage, ROOT_URL)
     sitemap=ET.Element('urlset',xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
-    for url in (ROOT_URL,ROOT_URL+'provincial-library-statistics/',ROOT_URL+ROUTE,ROOT_URL+'toronto-branches/'):
+    for url in (ROOT_URL,ROOT_URL+'provincial-library-statistics/',ROOT_URL+ROUTE,ROOT_URL+'toronto-branches/',*reports):
         ET.SubElement(ET.SubElement(sitemap,'url'),'loc').text=url
     ET.ElementTree(sitemap).write(stage/'sitemap.xml',encoding='utf-8',xml_declaration=True)

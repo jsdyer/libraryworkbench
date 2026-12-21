@@ -137,6 +137,21 @@ def main():
                 page.wait_for_selector('#ready')
                 assert page.locator('#branch').input_value()=='PE'
                 assert page.locator('#year').input_value()=='2024'
+                assert page.locator('#histories a').count() == 4
+                for code, slug in [('CL', 'north-york-central'), ('SC', 'scarborough-civic-centre'),
+                                   ('PK', 'parkdale'), ('AB', 'albion')]:
+                    page.locator(f'#histories a[href="./{slug}/"]').click()
+                    assert page.locator('.tag').inner_text() == code
+                    assert page.locator('tbody tr').count() >= 10
+                    for width in (1280, 720, 390, 320):
+                        page.set_viewport_size({'width': width, 'height': 900})
+                        assert page.evaluate("document.documentElement.scrollWidth<=innerWidth"), (code, width)
+                        if code == 'CL' and width in (320, 1280):
+                            page.screenshot(path=screenshots / f'branch-{width}.png', full_page=True)
+                    page.locator('tbody a', has_text='2019').click()
+                    page.wait_for_selector('#ready')
+                    assert page.locator('#branch').input_value() == code
+                    assert page.locator('#year').input_value() == '2019'
                 assert not errors, errors
                 browser.close()
             print("Browser checks passed: project subpath, filters, records and mobile layout")
