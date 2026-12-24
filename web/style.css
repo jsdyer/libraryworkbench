@@ -63,3 +63,7 @@ tbody tr:nth-child(even) { background:#f6f0fa }
 
 .branch-card{margin:1rem 0 .25rem;padding:.75rem 1rem;background:white;border-left:.4rem solid #179d89}
 .branch-card a{font-weight:750;margin-right:.5rem}
+.archives{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem;margin:1rem 0}
+.archives p{margin:0;padding:.8rem 1rem}
+.archives a{display:block;font-weight:750}
+.holds-card{background:#ffdfb7;border-left:.4rem solid #992f35}

@@ -9,7 +9,16 @@ Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s pub
  BC and Ontario use different survey definitions. Ontario’s in-person visit field covers a typical week, while BC reports annual visits. Electronic borrow counts also differ. Each row gives the relevant reporting period. Existing Nova Scotia and Vancouver views are available on the tool homepage.
 Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population.
 In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system.
+At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates.
 <!-- /coolcode:guide -->
+
+## Edmonton library holds
+
+[Play back the queue](https://coolcode.ca/libraryworkbench/edmonton-holds/). Edmonton Public Library’s [Most Popular Books by Branch](https://data.edmonton.ca/d/qdgm-hex6) is organized by customers’ home branch. The [CSV](https://data.edmonton.ca/api/v3/views/qdgm-hex6/export.csv) captured December 24, 2026 has 47,764 records, 22 branch IDs and 235 dates from February 2, 2015 to October 18, 2021. Select EPLRIV, April 5, 2019, row 35,377 to reproduce 727 holds. The next available date is 304 days later. Preserve the date labels rather than filling missing weeks.
+
+Use the branch selector to see recorded dates. A branch switch chooses the same date where present, otherwise the next available or final date. Playback moves by observation. Select a book to follow it across lists. Each column in the book history is one branch snapshot scaled to the peak listed holds for this title. Use the menu for all values. The game compares appearances across the whole branch archive, counting exact titles and including separate runs. Different formats or spellings remain separate. The one blank title stays in its original list and is excluded from the game. Holds cannot measure loans or unique readers.
+
+The dated source is a gzip copy of the original bytes. Run `python scripts/import_holds.py` to rebuild the checked-in index offline. Any replacement should be reviewed as a new edition with its digest, dates and branch coverage. Keep earlier captures. This archive has no scheduled fetch. Run `python tests/check_expansion.py` after the usual build and checks. The existing Pages workflow deploys the new route. Searches stay local. The URL fragment stores the branch, snapshot and title ID.
 
 [2025 Burnaby and Vancouver circulation comparison](https://coolcode.ca/libraryworkbench/provincial-library-statistics/burnaby-vancouver-2025/)
 

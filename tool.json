@@ -1,7 +1,7 @@
 {
   "id": "libraryworkbench",
   "title": "Library Workbench",
-  "description": "Explore visits and borrowing at Toronto library branches, compare 3D printing costs across Canada or plan a Vancouver tape transfer.",
+  "description": "Replay Edmonton book holds, explore Toronto branch visits and borrowing, compare 3D printing costs or plan a Vancouver tape transfer.",
   "category": "places",
   "tags": [
     "libraries",
@@ -17,7 +17,11 @@
     "Toronto Public Library",
     "borrowing",
     "visits",
-    "circulation"
+    "circulation",
+    "Edmonton Public Library",
+    "book holds",
+    "reading lists",
+    "library queues"
   ],
   "icon": "library-big",
   "url": "/libraryworkbench/",
@@ -26,7 +30,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Library equipment guides, Vancouver usage reports and the Nova Scotia library survey supply the project planners and comparisons. Toronto Public Library reports annual branch entries and transactions including renewals.",
+    "detail": "Library guides, provincial surveys and Toronto branch data support comparisons. Edmonton’s 2015–2021 lists show popular books by holds.",
     "cadence": "Monthly",
     "probes": [
       {

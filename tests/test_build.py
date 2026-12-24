@@ -48,7 +48,8 @@ class BuildTests(unittest.TestCase):
         urls = [e.text for e in parse(output / "sitemap.xml").findall(".//{*}loc")]
         branches = {"CL": "north-york-central", "SC": "scarborough-civic-centre",
                     "PK": "parkdale", "AB": "albion"}
-        self.assertEqual(len(urls), 8)
+        self.assertEqual(len(urls), 9)
+        self.assertIn("https://coolcode.ca/libraryworkbench/edmonton-holds/", urls)
         for code, slug in branches.items():
             with self.subTest(code=code):
                 url = "https://coolcode.ca/libraryworkbench/toronto-branches/" + slug + "/"
