@@ -35,6 +35,12 @@ def check():
                 assert not errors, errors
                 if os.getenv('CAPTURE'):
                     p.screenshot(path=os.path.join(os.environ['CAPTURE'], f'{slug}-{width}.png'))
+                if width == 320:
+                    p.route('**/index.json', lambda route: route.abort())
+                    p.reload()
+                    expect(p.locator('#error')).to_contain_text('did not load')
+                    expect(p.locator('#search')).to_be_disabled()
+                    expect(p.locator('#download')).to_be_visible()
                 p.close()
             server.shutdown()
         browser.close()
@@ -58,6 +64,9 @@ def exercise(p):
     p.click('#play')
     p.select_option('#branch','EPLGMU')
     expect(p.locator('#gaps')).to_contain_text('of 106')
+    link=p.url
+    p.click('#jump')
+    assert p.url == link
     p.locator('#options button').first.click()
     expect(p.locator('#answer')).to_contain_text('appeared more often')
     p.click('#inspect')

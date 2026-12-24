@@ -181,5 +181,13 @@ fetch('./index.json').then(r=>r.json()).then(data=>{
   $('leader').onclick=()=>{stop();pinned=false;changeDay(index);};
   $('search').oninput=()=>{stop();search();};
   $('another').onclick=question;
+  $('jump').onclick=()=>{
+    stop();
+    $('guess').scrollIntoView({block:'start'});
+    $('options').querySelector('button:enabled')?.focus({preventScroll:true});
+  };
   loadBranch(true);
-}).catch(()=>{$('error').textContent='The library archive did not load. Open the original file below or refresh this page.';});
+  $('lists').disabled=false;
+  $('lists').setAttribute('aria-busy','false');
+  $('loading').hidden=true;
+}).catch(()=>{$('loading').hidden=true;$('lists').setAttribute('aria-busy','false');$('error').textContent='The library archive did not load. Open the original file below or refresh this page.';});

@@ -20,6 +20,8 @@
 <small data-coolcode-commitments>No account · No ads · <a href="/about/#our-commitments">How CoolCode works</a></small>
 <noscript>Turn on JavaScript to use the controls. The source files are linked below.</noscript>
 <p id="error" role="alert"></p>
+<p id="loading" role="status">Opening the branch lists…</p>
+<fieldset id="lists" disabled aria-busy="true" aria-label="Edmonton hold lists">
 <div class="controls">
 <label>Home branch<select id="branch"></select></label>
 <label>As of date<select id="stamp"></select></label>
@@ -29,7 +31,7 @@
 <div class="transport">
 <div class="flex">
 <button id="back" aria-label="Previous snapshot">←</button><button id="play">▶ Play</button><button id="forward" aria-label="Next snapshot">→</button>
-<a href="#guess">Guess the longer run ↓</a>
+<button type="button" id="jump">Guess the longer run ↓</button>
 </div>
 <input type="range" id="scrub" aria-label="Move between recorded lists" min="0" step="1">
 <small id="gaps"></small>
@@ -59,6 +61,7 @@
 <p id="answer" role="status"></p>
 <div class="flex"><button id="another">Try two more ↻</button><button id="inspect" hidden>Explore the winner ↑</button></div>
 </section>
+</fieldset>
 <section class="notes"><h2>Read the original</h2>
 <p>Edmonton Public Library reports popular books by customers’ home branch. The April 5, 2019 Riverbend list shows 727 holds for <em>Becoming / Michelle Obama</em>. In the CSV, use Branch ID EPLRIV, As of Date and Title. This snapshot is separated from the next by 304 days.</p>
 <p>The file contains 47,764 rows across 235 dates and 22 branch codes. Most lists have ten titles. We keep shorter and longer lists, original spellings and branch names from the selected date. Counts reflect holds. They cannot establish readership, loans, wait times or continued demand between snapshots. A book can drop below the cutoff or return later.</p>
