@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en-CA" data-theme="lagoon">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}">
+<meta name="referrer" content="no-referrer">
+<title>Find free digital services with a Canadian library card · CoolCode</title>
+<link rel="icon" type="image/svg+xml" href="./favicon.svg">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+{{VISIT_COUNTER}}
+</head>
+<body data-tool-id="{{TOOL_ID}}">
+<a class="skip" href="#find">Skip to directory</a>
+<div class="mast">
+<header><a href="../">← Library Workbench</a><b>{{TITLE}}</b><a class="external" href="{{SOURCE_URL}}">Code &amp; data</a></header>
+<div id="main">
+<div class="hero">
+<div>
+<div class="stamp">Canada • Public libraries • 24 Dec 2026</div>
+<h1>What’s on your<br> <i>library card?</i></h1>
+<p>Repair diagrams, jazz or a movie tonight? Explore 17 libraries.</p>
+{{COMMITMENTS}}
+</div>
+<svg class="cardart" role="img" aria-label="Illustrated public library card with a stack of colourful books" viewBox="0 0 440 240">
+<g transform="rotate(9 240 100)"><rect x="125" y="23" width="272" height="165" rx="14" fill="#9adad2"/><path d="M125 53H397" stroke="#103e3a" stroke-width="18"/></g>
+<g transform="rotate(-9 214 131)">
+<rect x="47" y="49" width="284" height="171" rx="16" fill="#05302e"/>
+<rect x="44" y="42" width="284" height="171" rx="14" fill="#ffda72" stroke="#143d3a" stroke-width="3"/>
+<text x="65" y="79" font-family="Georgia,serif" font-size="24" fill="#153d39" font-weight="bold">Public Library</text>
+<path d="M44 94H328" stroke="#153d39" stroke-width="3"/>
+<path stroke="#153d39" stroke-width="4" d="M66 121h76m-76 14h54"/>
+<path stroke="#153d39" stroke-width="28" stroke-dasharray="3 3 5 4 2 1 4 2 5 2 1 3" d="M65 176h95"/>
+<g stroke="#153d39" stroke-width="2.5">
+<rect x="212" y="112" width="19" height="78" rx="3" fill="#ee7853"/>
+<rect x="231" y="125" width="23" height="65" rx="3" fill="#fef9e8"/>
+<path d="M254 120l18-6 21 69-18 6Z" fill="#87cdc3"/>
+<path d="M213 125h17m-17 7h17m4 44h17m18-10 17-5m-93 30h112"/></g></g>
+<path d="M52 17l6 19 18 6-18 5-6 19-6-19-18-5 18-6ZM386 177l8 22 21 7-21 8-8 22-7-22-22-8 22-7Z" fill="#ffae86"/>
+</svg>
+</div>
+</div>
+</div>
+<main class="wrap">
+<div class="modes" id="modes" role="group" aria-label="Explore Library Perks" hidden>
+<button id="discoverMode">Find a perk</button>
+<button id="gameMode">Play 5 rounds</button>
+<button id="directoryMode">Directory</button>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="pic-garage" viewBox="0 0 100 80">
+<path fill="#fffdf1" d="M55 39l16-16A15 15 0 0 1 91 6L80 17l4 7 13-10q4 21-19 19L66 46Z"/>
+<path fill="#9ddfd3" d="M16 45l10-21q2-4 8-4h25q5 0 7 4l10 21"/>
+<path d="M46 21v21M10 39h9m55 0h9"/>
+<path stroke-width="12" d="M21 61v9m50-9v9"/>
+<rect x="10" y="43" width="72" height="21" rx="8" fill="#ff8463"/>
+<path d="M36 56h20M36 51h20"/><g fill="#fff8da"><circle cx="22" cy="53" r="6"/><circle cx="70" cy="53" r="6"/></g>
+</symbol>
+<symbol id="pic-tree" viewBox="0 0 100 80">
+<path d="M25 25v13h50V25M50 38v16"/><g fill="#a4dac6"><circle cx="25" cy="20" r="16"/><circle cx="75" cy="20" r="16"/></g>
+<circle cx="50" cy="60" r="16" fill="#ff8463"/><path d="M19 17h1m10 0h1m38 0h1m10 0h1m-37 40h1m10 0h1M20 24q5 6 10 0m40 0q5 6 10 0M45 64q5 6 10 0"/></symbol>
+<symbol id="pic-food" viewBox="0 0 100 80">
+<path d="M36 24q6-4 0-10t0-10m14 20q6-4 0-10t0-10m14 20q6-4 0-10t0-10M8 45h84"/>
+<path d="M19 39h62v24q0 10-10 10H29q-10 0-10-10Z" fill="#ff8463"/>
+<path d="M42 32v-6h16v6M14 40q36-20 72 0Z" fill="#fffdf1"/><path d="M28 48v13" stroke="#fffdf1"/></symbol>
+<symbol id="pic-stage" viewBox="0 0 100 80">
+<circle cx="43" cy="42" r="33" fill="#204b4a"/><circle cx="43" cy="42" r="14" fill="#ff8463"/><circle cx="43" cy="42" r="4" fill="#fff"/>
+<path d="M20 38q1-12 15-17m32 25q-2 11-13 16" stroke="#a2dbca"/>
+<path d="M77 38V11l15 6v8l-15-6" fill="#fff"/><ellipse cx="70" cy="38" rx="8" ry="6" fill="#fff"/></symbol>
+<symbol id="pic-cinema" viewBox="0 0 100 80">
+<path fill="#a2dbca" d="M13 27h74v44H13Z"/><path fill="#fffdf1" d="M10 15L84 4l2 12-74 11Z"/><path d="M15 20l5-7m13 4 5-7m13 4 5-7m13 4 5-6" stroke-width="6"/>
+<path fill="#ff8463" d="M42 35l22 14-22 14Z"/></symbol>
+<symbol id="pic-talk" viewBox="0 0 100 80">
+<path fill="#fffdf1" d="M7 6h59v39H34L18 58V45H7Z"/><path d="M20 19h30M20 30h18"/>
+<path fill="#ff8463" d="M45 32h48v30H82v13L66 62H45Z"/><path d="M56 47h1m11 0h1m11 0h1" stroke-width="5"/></symbol>
+<symbol id="pic-pen" viewBox="0 0 100 80">
+<path fill="#ff8463" d="M13 71l6-24 47-44 20 20-48 44Z"/><path fill="#fffdf1" d="M13 71l6-24 19 20Z"/><path d="M28 57l48-44M51 70h40M55 13l20 20"/></symbol>
+<symbol id="pic-news" viewBox="0 0 100 80">
+<path fill="#a2dbca" d="M15 24H6v38q0 9 10 9h62V24Z"/><path fill="#fffdf1" d="M10 70q10 0 10-8V8h71v52q0 11-10 11H10Z"/>
+<path stroke-width="6" d="M32 21h46"/><rect x="31" y="32" width="20" height="26" fill="#ff8463"/><path d="M61 32h18m-18 9h18m-18 9h18m-18 9h18"/></symbol>
+<symbol id="pic-book" viewBox="0 0 100 80">
+<path fill="#ff8463" d="M5 17h90v54H5Z"/><path fill="#fffdf1" d="M12 8q19-4 38 7 19-11 38-7v50q-18-4-38 9-20-13-38-9Z"/><path d="M50 15v50m9-32 10-7 10 1m-58-6 10 1 8 4m-18 6 10 1 8 4"/></symbol>
+<symbol id="pic-study" viewBox="0 0 100 80">
+<path d="M61 48l24 20" stroke-width="15"/><circle cx="41" cy="33" r="28" fill="#a2dbca"/><circle cx="41" cy="33" r="19" fill="#fffdf1"/><path d="M31 32q2-7 8-9"/></symbol>
+</defs></svg>
+<section id="shelf" hidden aria-label="Find a library activity">
+<div class="picker">
+<label>My library<select id="where"><option value="">Any of the featured libraries</option></select></label>
+<label>I want to<select id="want"></select></label>
+<button id="shuffle">✦ Surprise me</button>
+</div>
+<div class="quick" id="quick"></div>
+<div id="feature" aria-live="polite"></div>
+<div class="steps"><button id="previous" aria-label="Previous perk in this activity">←</button><b id="position" aria-live="polite"></b><button id="next" aria-label="Next perk in this activity">→</button></div>
+<div class="perkActions"><button id="moreHere"></button><button id="compareService"></button></div>
+<p class="sub">Selected examples only. Your library may offer more. Use Directory to search by city or service.</p>
+</section>
+<section id="game" aria-label="Library quiz" hidden>
+<div id="round"></div>
+<div id="feedback" aria-live="polite"></div>
+</section>
+<div id="directory">
+<section id="find" aria-label="Search library benefits">
+<div class="fields">
+<label>Search a place, service or topic<input id="q" type="search" autocomplete="off" placeholder="Try Langley, jazz or family"></label>
+<label>Library system<select id="system"><option value="">All systems</option></select></label>
+<label>Service<select id="service"><option value="">All services</option></select></label>
+<label>Access<select id="access"><option value="">Any access</option></select></label>
+</div>
+<div class="shortcuts"><span>Explore</span>
+<button data-service="kanopy">Film tickets</button><button data-service="pressreader">Newspapers</button><button data-service="ancestry">Family history</button><button data-system="fraser-valley">Fraser Valley</button><button id="reset">Show all</button></div>
+</section>
+<section id="compare" aria-labelledby="compareTitle" hidden>
+<div class="intro"><div><div class="stamp">Film night / Kanopy</div><h2 id="compareTitle">How many films can you watch?</h2>
+<p id="estimate">Compare monthly ticket allowances with a sample title price. Ticket costs vary by title.</p></div>
+<label>Tickets per film<select id="cost"><option value="1">1 ticket</option><option value="2" selected>2 tickets</option><option value="3">3 tickets</option><option value="4">4 tickets</option><option value="5">5 tickets</option></select></label></div>
+<div id="bars"></div>
+<p class="sub" id="comparisonNote"></p>
+</section>
+<section id="results" aria-label="Service listings">
+<div class="line"><div><h2 id="title">Find a library benefit</h2>
+<div role="status" id="count">Loading the reviewed directory…</div></div>
+<div class="controls"><button id="saved" aria-pressed="false">Saved (0)</button><button id="export">CSV ↓</button><button id="print">Print</button></div></div>
+<div id="facts"></div>
+<div id="list"></div><button id="more" hidden>See more</button>
+<noscript><p>Enable JavaScript to filter the directory. You can also <a href="./data/resources.json">read the data and source links</a>.</p></noscript>
+</section>
+</div>
+<button id="seeSaved" hidden></button>
+<!-- common-use-links -->
+<section class="method"><h2>Before you sign in</h2>
+<p>Use the library’s own link. This directory never needs your card number, PIN or address. A reciprocal or visitor card may have different privileges. Check with the library if your card type isn’t covered.</p>
+<p id="coverage"></p>
+<details><summary>What is included and how is it checked?</summary>
+<p>We checked the directory on December 23, 2026 and expanded Fraser Valley on December 24. Each listing is one service at one library system. The official library or government pages beside it describe who can use it and any published limits. These examples don’t cover every local benefit. An empty search means we have no matching listing.</p>
+<p>Kanopy tickets and hoopla borrows are different units. The chart divides a published monthly ticket allowance by your selected cost and rounds down. It assumes no tickets spent yet and excludes ticket-free titles, unclear limits and sources that disagree. Click a bar for the linked evidence.</p>
+<p>Some accounts require a separate provider sign-up. “Branch only” applies when the source specifically requires a visit. “Check terms” means details are incomplete. Use <a href="./data/resources.json">the complete reviewed directory</a> to inspect the records.</p></details>
+<p>Search and saves stay in this tab. Reloading clears the shortlist. Page links include only public listings, modes, filters and the sample ticket cost. Service links take you to the library. CoolCode counts aggregate visits.</p>
+<p>Plan a visit with Library Workbench. <a href="../#print-planner">Estimate 3D printing costs</a> or <a href="../#tape-planner">plan a tape transfer</a>.</p>
+</section>
+<footer><a href="https://coolcode.ca/">CoolCode.ca</a> {{ISSUE_LINK}}</footer>
+</main>
+</body></html>

@@ -36,6 +36,9 @@ load(data => {
       const links = node('div', undefined, 'links');
       if (r.guide !== r.booking) links.append(link('Equipment guide ↗', r.guide));
       links.append(link((r.action || 'Booking at the library') + ' ↗', r.booking));
+      if (['Halifax', 'Richmond', 'Toronto', 'Vancouver'].includes(r.city)) {
+        links.append(link(r.city + ' library card perks →', './libraryperks/#system=' + r.city.toLowerCase()));
+      }
       box.append(node('p',r.city,'minitag'),node('h3', r.facility || (r.city === 'Vancouver' ? 'Central Inspiration Lab' : 'Central Media Studio')),node('p',r.equipment),node('p',r.bring),links);
       if (r.task === '3D print') links.prepend(link('Estimate time and costs ↓', '#print-planner'));
       if (r.city === 'Vancouver' && ['Camcorder tape','VHS tape'].includes(r.task)) {

@@ -6,6 +6,8 @@ from pathlib import Path
 import re
 import shutil
 import tempfile
+import subprocess
+import sys
 from urllib.parse import urlsplit
 from library_case import render as render_library_case
 
@@ -63,6 +65,9 @@ def build(root=ROOT):
             raise ValueError("Unresolved template placeholder in web/index.html")
         index.write_text(page, encoding="utf-8")
         if tool["id"] == "libraryworkbench" and tool["source"].rstrip("/") == "https://github.com/jsdyer/libraryworkbench":
+            perks = root / "merged" / "libraryperks"
+            subprocess.run([sys.executable, "scripts/build.py"], cwd=perks, check=True)
+            shutil.copytree(perks / "dist", stage / "libraryperks")
             render_library_case(stage)
         (stage / ".nojekyll").touch()
         if output.exists():

@@ -4,6 +4,8 @@ from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 import shutil
+import subprocess
+import sys
 import tempfile
 import threading
 from playwright.sync_api import sync_playwright
@@ -161,3 +163,5 @@ def main():
 
 if __name__ == "__main__":
     main()
+    subprocess.run([sys.executable, "merged/libraryperks/tests/browser_smoke.py"],
+                   cwd=ROOT, check=True)

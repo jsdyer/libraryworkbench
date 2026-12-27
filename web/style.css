@@ -66,4 +66,8 @@ tbody tr:nth-child(even) { background:#f6f0fa }
 .archives{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:.65rem;margin:1rem 0}
 .archives p{margin:0;padding:.8rem 1rem}
 .archives a{display:block;font-weight:750}
+.mast [data-coolcode-commitments]{margin:.4rem 0 0;color:#faf8f0}
+.mast [data-coolcode-commitments] small{color:inherit;font-size:.8rem}
+.mast [data-coolcode-commitments] a{display:inline-block;color:#ffce59}
+.perks-card{background:#c5f4e8;border-left:.4rem solid #006354}
 .holds-card{background:#ffdfb7;border-left:.4rem solid #992f35}

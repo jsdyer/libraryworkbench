@@ -1,7 +1,7 @@
 {
   "id": "libraryworkbench",
   "title": "Library Workbench",
-  "description": "Replay Edmonton book holds, explore Toronto branch visits and borrowing, compare 3D printing costs or plan a Vancouver tape transfer.",
+  "description": "Find library card perks, estimate 3D printing costs, plan a tape transfer or explore Toronto branch visits and Edmonton book holds.",
   "category": "places",
   "tags": [
     "libraries",
@@ -21,7 +21,13 @@
     "Edmonton Public Library",
     "book holds",
     "reading lists",
-    "library queues"
+    "library queues",
+    "Library Perks",
+    "library cards",
+    "digital resources",
+    "Kanopy",
+    "genealogy",
+    "streaming"
   ],
   "icon": "library-big",
   "url": "/libraryworkbench/",
@@ -30,7 +36,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Library guides, provincial surveys and Toronto branch data support comparisons. Edmonton’s 2015–2021 lists show popular books by holds.",
+    "detail": "Canadian library guides cover card perks and equipment. Surveys, Toronto branch counts and Edmonton’s 2015–2021 holds show library use.",
     "cadence": "Monthly",
     "probes": [
       {

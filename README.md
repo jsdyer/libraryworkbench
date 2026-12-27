@@ -2,7 +2,7 @@
 
 [Open the workbench](https://coolcode.ca/libraryworkbench/)
 
-Pick a project to find library equipment, check booking rules and plan a visit. The 3D printing planner compares Halifax, Oakville, Richmond and Toronto. The tape planner covers Vancouver. Historical use and attendance sit beside the practical directory.
+Pick a project to find library equipment, check booking rules and plan a visit. The 3D printing planner compares Halifax, Oakville, Richmond and Toronto. The tape planner covers Vancouver. Check digital services you can use with a library card, or explore historical use and attendance.
 
 <!-- coolcode:guide -->
 Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s published under-two-hour service and gives a CAD $6.50 estimate in Richmond. The same 30 grams costs an estimated $3.00 before HST in Oakville or $4.50 in filament charges in Toronto. Toronto includes file preparation in the usual two-hour booking. Oakville offers three-hour appointments. Try a PAL Hi8 cassette in the Vancouver transfer planner. Enter 60, 90, 45 for three tapes to see 3 h 15 min of real-time copying and roughly 13 GB of storage before setup and saving. Explore Regular 8 film, quarter-inch audio reels or floppy disks in the equipment directory. In the activity table, minutes per session relates reported hours to sessions. Select Halifax in 2024–25 to compare its survey and annual-report figures.
@@ -10,7 +10,16 @@ Enter 90 minutes and 30 grams in the 3D print planner. This fits Halifax’s pub
 Compare two library boards in the same province and survey year. The 2025 Burnaby and Vancouver circulation comparison shows the published denominators. The comparison retains each indicator’s reporting period and shows counts per person when the survey supplies a usable service population.
 In Toronto branch history, compare North York Central in 2024 and 2025. Visits fell while borrowing transactions rose. Choose Wychwood to see why a missing visit count can coexist with reported borrowing. A separate series shows electronic transactions across the whole system.
 At Riverbend, Becoming by Michelle Obama appears with 727 holds on April 5, 2019. Follow a book or guess which title appeared on more of the branch’s archived dates.
+Try a four-ticket film in Library Perks. The December 2026 guides give Toronto four whole films and Vancouver two from a full monthly Kanopy allowance.
 <!-- /coolcode:guide -->
+
+## Library Perks
+
+[Explore library card benefits](https://coolcode.ca/libraryworkbench/libraryperks/) or [compare four-ticket films](https://coolcode.ca/libraryworkbench/libraryperks/#service=kanopy&cost=4). The first combined release keeps all 120 listings for 17 library systems. The directory links to local access conditions. The equipment finder links to digital perks in Halifax, Richmond, Toronto and Vancouver. In the other direction, choose a library in the perks directory to see related equipment or book holds where we have records.
+
+The [December 24, 2026 reference edition](merged/libraryperks/web/data/resources.json) is reviewed by hand. Follow [the section maintenance guide](merged/libraryperks/README.md#expand-or-customize) for updates. The existing monthly jobs check surveys and selected equipment guides separately. The section keeps its `libraryperks` counter and share fragments. Its original [source and history](https://github.com/jsdyer/libraryperks/tree/998d5deeb58a20deca777dfe705fe2215ad946de) remain available. Maintain both sections here.
+
+Run the parent checks and build described below to publish one Pages site with the nested `libraryperks/` directory and a shared sitemap. The root Python suite includes the section’s model and builder checks. The root browser test runs the section tests against the combined output. Preview both paths. Push reviewed changes to `libraryworkbench` on `main`.
 
 ## Edmonton library holds
 

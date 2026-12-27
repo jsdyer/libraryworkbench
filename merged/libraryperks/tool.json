@@ -1,0 +1,31 @@
+{
+  "id": "libraryperks",
+  "title": "Library Perks",
+  "description": "Find repair diagrams, music, family records and films with a Canadian library card. Play five rounds, check access rules or compare film tickets.",
+  "category": "places",
+  "tags": [
+    "libraries",
+    "library cards",
+    "Canada",
+    "digital resources",
+    "Kanopy",
+    "PressReader",
+    "Libby",
+    "courses",
+    "genealogy",
+    "streaming",
+    "auto repair",
+    "library quiz",
+    "recipes",
+    "jazz"
+  ],
+  "icon": "library-big",
+  "url": "/libraryperks/",
+  "source": "https://github.com/jsdyer/libraryperks",
+  "hosting": "project",
+  "access": "browser",
+  "data_info": {
+    "mode": "reference",
+    "detail": "Selected digital services and access conditions from Canadian public library websites. Checked December 23–24, 2026. Availability can change."
+  }
+}

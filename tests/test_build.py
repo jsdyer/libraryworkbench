@@ -1,11 +1,23 @@
 import json
 from pathlib import Path
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import ROOT, build, metadata
+
+
+class LibraryPerksTests(unittest.TestCase):
+    """Run section tests in their original working directory and module namespace."""
+    def test_reference_edition(self):
+        section = ROOT / "merged/libraryperks"
+        cases = sorted((section / "tests").glob("*.test.mjs"))
+        self.assertTrue(cases)
+        subprocess.run(["node", "--test", *cases], cwd=section, check=True)
+        subprocess.run([sys.executable, "-m", "unittest", "discover", "-s", "tests", "-v"],
+                       cwd=section, check=True)
 
 
 class BuildTests(unittest.TestCase):
@@ -14,6 +26,8 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copytree(ROOT / "merged", self.root / "merged",
+                        ignore=shutil.ignore_patterns("dist", "browser-checks", "__pycache__"))
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -48,7 +62,8 @@ class BuildTests(unittest.TestCase):
         urls = [e.text for e in parse(output / "sitemap.xml").findall(".//{*}loc")]
         branches = {"CL": "north-york-central", "SC": "scarborough-civic-centre",
                     "PK": "parkdale", "AB": "albion"}
-        self.assertEqual(len(urls), 9)
+        self.assertEqual(len(urls), 10)
+        self.assertIn("https://coolcode.ca/libraryworkbench/libraryperks/", urls)
         self.assertIn("https://coolcode.ca/libraryworkbench/edmonton-holds/", urls)
         for code, slug in branches.items():
             with self.subTest(code=code):
@@ -111,6 +126,23 @@ class BuildTests(unittest.TestCase):
         self.assertIn('href="./style.css"', page)
         self.assertFalse((self.root / "dist/private.txt").exists())
         self.assertTrue((self.root / "dist/.nojekyll").exists())
+
+    def test_perks_keeps_section_counter_and_original_data(self):
+        build(self.root)
+        output = self.root / "dist"
+        perks = output / "libraryperks"
+        page = (perks / "index.html").read_text()
+        url = "https://coolcode.ca/libraryworkbench/libraryperks/"
+        self.assertIn('rel="canonical" href="' + url + '"', page)
+        self.assertIn('property="og:url" content="' + url + '"', page)
+        self.assertIn('"@id": "' + url + '#application"', page)
+        self.assertIn('href="https://github.com/jsdyer/libraryworkbench/tree/main/merged/libraryperks"', page)
+        self.assertIn('data-tool-id="libraryperks"', page)
+        self.assertEqual(page.count('/assets/tool-metrics.js'), 1)
+        self.assertNotIn('https://coolcode.ca/libraryperks/', page)
+        self.assertIn('href="./libraryperks/"', (output / 'index.html').read_text())
+        src = self.root / 'merged/libraryperks/web/data/resources.json'
+        self.assertEqual(src.read_bytes(), (perks / 'data/resources.json').read_bytes())
 
     def test_url_matches_tool_id(self):
         self.edit(url="/different/")
