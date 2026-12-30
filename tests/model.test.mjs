@@ -38,7 +38,11 @@ test('Closed facilities have an undefined average, other rows use hours over ses
 
 import {printPlan} from '../web/print.mjs';
 test('Richmond estimates and the Halifax strict time limit', () => {
-  assert.equal(printPlan(90,30).cost, 6.50);
+  for (const [minutes, hours] of [[1,1], [59,1], [60,1], [61,2], [90,2], [120,2], [121,3], [960,16]]) {
+    const plan = printPlan(minutes,30);
+    assert.equal(plan.richmondHours, hours);
+    assert.equal(plan.cost, 2 + 3 + hours);
+  }
   assert.equal(printPlan(119,30).halifax,true);
   assert.equal(printPlan(120,30).halifax,false);
   assert.equal(printPlan(481,30).richmond,'Ultimaker S7 only');
