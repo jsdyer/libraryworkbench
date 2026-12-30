@@ -57,6 +57,15 @@ load(data => {
     $('toronto-fit').textContent = !plan ? 'Waiting for an estimate' : plan.torontoRegular ? 'Allow time for setup within two hours' : 'Ask for a longer-print booking';
     $('toronto-price').textContent = plan ? 'Estimated CAD ' + currency(plan.torontoCost) + ' in filament charges.' : '';
     $('richmond-fit').textContent = !plan ? 'Waiting for an estimate' : plan.richmond || 'Exceeds both printer limits';
+    const band = plan?.richmondBand;
+    const timing = $('richmond-band');
+    timing.hidden = !band;
+    timing.textContent = '';
+    if (band) {
+      timing.textContent = 'At this weight, the price stays the same from ' + band.start + ' to ' + band.end + ' minutes. ' +
+        (band.cut === null ? 'One hour is the minimum time charge.' :
+          'Cut ' + band.cut + (band.cut === 1 ? ' minute' : ' minutes') + ' to save $1.');
+    }
     $('richmond-price').textContent = plan?.richmond
       ? 'Estimated CAD ' + currency(plan.cost) + ' = $2 service fee + ' + currency(plan.material) + ' filament + ' + plan.richmondHours + (plan.richmondHours === 1 ? ' hour' : ' hours') + ' × $1.'
       : 'The 2+ printers allow up to 8 hours. The S7 allows up to 16 hours. A Richmond card and training are required.';

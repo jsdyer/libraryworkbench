@@ -62,3 +62,18 @@ test('Ontario print estimates respect regular bookings, Toronto setup time and t
   assert.equal(servicesFor(data.services,'3D print','Oakville').length,1);
   assert.equal(servicesFor(data.services,'3D print','Toronto').length,1);
 });
+
+test('Richmond shows only attainable savings within its printer limits', () => {
+  for (let time = 1; time <= 960; time++) {
+    const {richmondBand: band, cost} = printPlan(time, 30);
+    assert.ok(band.start <= time && time <= band.end);
+    assert.equal(printPlan(band.start, 30).cost, cost);
+    assert.equal(printPlan(band.end, 30).cost, cost);
+    if (time <= 60) assert.equal(band.cut, null);
+    else {
+      assert.equal(time - band.cut, band.start - 1);
+      assert.equal(printPlan(time - band.cut, 30).cost, cost - 1);
+    }
+  }
+  assert.equal(printPlan(961, 30).richmondBand, null);
+});

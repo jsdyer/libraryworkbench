@@ -12,6 +12,11 @@ export function printPlan(minutes, grams) {
     torontoCost: Math.max(0.15, material * 0.15),
     material: material * 0.10,
     richmondHours,
+    richmondBand: time <= 960 ? {
+      start: (richmondHours - 1) * 60 + 1,
+      end: richmondHours * 60,
+      cut: richmondHours > 1 ? time - (richmondHours - 1) * 60 : null,
+    } : null,
     cost: 2 + material * 0.10 + richmondHours,
   };
 }
